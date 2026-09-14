@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="100%" height="360">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <style>
+      .radar-sweep {
+        transform-origin: 1060px 180px;
+        animation: rotateSweep 5s linear infinite;
+      }
+      .pulse-ring {
+        transform-origin: 1060px 180px;
+        animation: pulseRing 3s ease-out infinite;
+      }
+      .pulse-ring-2 {
+        transform-origin: 1060px 180px;
+        animation: pulseRing 3s ease-out infinite 1.5s;
+      }
+      .blip {
+        animation: blinkBlip 2.5s ease-in-out infinite;
+      }
+      .badge-shimmer {
+        animation: floatAnim 4s ease-in-out infinite alternate;
+      }
+      @keyframes rotateSweep {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pulseRing {
+        0% { transform: scale(0.3); opacity: 0.8; }
+        80% { transform: scale(1.15); opacity: 0; }
+        100% { transform: scale(1.2); opacity: 0; }
+      }
+      @keyframes blinkBlip {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 1; filter: drop-shadow(0 0 6px #38bdf8); }
+      }
+      @keyframes floatAnim {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-6px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1280" height="360" rx="16" fill="url(#bgGrad)" />
+  
+  <!-- Subtle Grid Pattern -->
+  <g opacity="0.08" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="60" x2="1280" y2="60" />
+    <line x1="0" y1="120" x2="1280" y2="120" />
+    <line x1="0" y1="180" x2="1280" y2="180" />
+    <line x1="0" y1="240" x2="1280" y2="240" />
+    <line x1="0" y1="300" x2="1280" y2="300" />
+    <line x1="160" y1="0" x2="160" y2="360" />
+    <line x1="320" y1="0" x2="320" y2="360" />
+    <line x1="480" y1="0" x2="480" y2="360" />
+    <line x1="640" y1="0" x2="640" y2="360" />
+    <line x1="800" y1="0" x2="800" y2="360" />
+    <line x1="960" y1="0" x2="960" y2="360" />
+    <line x1="1120" y1="0" x2="1120" y2="360" />
+  </g>
+
+  <!-- Animated Radar / Scanner Component (Right Side) -->
+  <g>
+    <!-- Radar outer circles -->
+    <circle cx="1060" cy="180" r="130" fill="none" stroke="#334155" stroke-width="1.5" />
+    <circle cx="1060" cy="180" r="95" fill="none" stroke="#1e293b" stroke-width="1.5" />
+    <circle cx="1060" cy="180" r="60" fill="none" stroke="#1e293b" stroke-width="1.5" />
+    <circle cx="1060" cy="180" r="25" fill="none" stroke="#0284c7" stroke-width="1.5" opacity="0.6" />
+
+    <!-- Pulse rings -->
+    <circle class="pulse-ring" cx="1060" cy="180" r="100" fill="none" stroke="#38bdf8" stroke-width="2" />
+    <circle class="pulse-ring-2" cx="1060" cy="180" r="100" fill="none" stroke="#818cf8" stroke-width="2" />
+
+    <!-- Radar Crosshairs -->
+    <line x1="930" y1="180" x2="1190" y2="180" stroke="#334155" stroke-dasharray="4,4" stroke-width="1" />
+    <line x1="1060" y1="50" x2="1060" y2="310" stroke="#334155" stroke-dasharray="4,4" stroke-width="1" />
+
+    <!-- Dynamic Rotating Radar Sweep -->
+    <g class="radar-sweep">
+      <path d="M 1060 180 L 1185 180 A 125 125 0 0 0 1150 95 Z" fill="url(#shieldGrad)" opacity="0.35" filter="url(#glow)" />
+      <line x1="1060" y1="180" x2="1185" y2="180" stroke="#38bdf8" stroke-width="2.5" />
+    </g>
+
+    <!-- Detected Risk Targets (Blips) -->
+    <circle class="blip" cx="1115" cy="140" r="4.5" fill="#f43f5e" />
+    <circle class="blip" cx="1010" cy="225" r="4" fill="#38bdf8" style="animation-delay: 0.8s;" />
+    <circle class="blip" cx="1135" cy="210" r="3.5" fill="#fbbf24" style="animation-delay: 1.4s;" />
+    <circle class="blip" cx="1040" cy="115" r="4" fill="#a855f7" style="animation-delay: 1.9s;" />
+  </g>
+
+  <!-- Left Content: Brand, Title, Subtitle, Tags -->
+  <g class="badge-shimmer" transform="translate(70, 55)">
+    <!-- Tag Pill -->
+    <rect width="250" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1" opacity="0.9" />
+    <circle cx="16" cy="16" r="5" fill="#38bdf8" />
+    <text x="32" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#38bdf8" letter-spacing="1.5">
+      AML / KYC / CFT INTELLIGENCE
+    </text>
+  </g>
+
+  <!-- Title -->
+  <g transform="translate(70, 145)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="44" font-weight="800" fill="url(#accentGrad)" letter-spacing="-0.5">
+      Awesome PEP Screening Platform
+    </text>
+  </g>
+
+  <!-- Subtitle -->
+  <g transform="translate(70, 185)">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="400" fill="#94a3b8">
+      Curated Ecosystem for Politically Exposed Persons (PEP), Sanctions &amp; Adverse Media Screening
+    </text>
+  </g>
+
+  <!-- Feature Highlights / Capabilities -->
+  <g transform="translate(70, 240)">
+    <!-- Tag 1: PEP & RCA Screening -->
+    <rect x="0" y="0" width="180" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="14" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">
+      🛡️ PEP &amp; RCA Detection
+    </text>
+
+    <!-- Tag 2: Sanctions Watchlists -->
+    <rect x="195" y="0" width="200" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="209" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">
+      🌐 Global Sanctions Lists
+    </text>
+
+    <!-- Tag 3: Real-Time Adverse Media -->
+    <rect x="410" y="0" width="195" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="424" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">
+      📰 Adverse Media NLP
+    </text>
+
+    <!-- Tag 4: Open-Source Matching -->
+    <rect x="620" y="0" width="175" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="634" y="23" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">
+      ⚡ Open Data &amp; APIs
+    </text>
+  </g>
+
+  <!-- Bottom Metric / Live Pulse -->
+  <g transform="translate(70, 312)">
+    <circle cx="6" cy="6" r="4" fill="#22c55e" />
+    <text x="20" y="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="#64748b">
+      Active Screening Coverage: OFAC • UN • EU • UK HMT • Interpol • 200+ Jurisdictions
+    </text>
+  </g>
+</svg>
